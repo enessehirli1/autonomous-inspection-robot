@@ -1,0 +1,11 @@
+<class_libraries>
+  <library path="staged_goal_checker">
+    <class type="landerpi_goal_checkers::StagedGoalChecker"
+           base_class_type="nav2_core::GoalChecker">
+      <description>
+        Two-phase goal checker: drives to XY first, then rotates to YAW.
+        Eliminates 180-degree gimbal-lock oscillation on mecanum robots.
+      </description>
+    </class>
+  </library>
+</class_libraries>

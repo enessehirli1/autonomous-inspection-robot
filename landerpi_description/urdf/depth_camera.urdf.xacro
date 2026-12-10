@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Depth camera (RGB-D) link tanımı
+  Tez katkısı: Hiwonder URDF'inde bu link yoktu, static_transform_publisher ile
+  dinamik olarak TF yayımlanıyordu. Bu dosya ile kamera artık URDF'in parçası.
+-->
+<robot name="depth_camera" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <!-- Kamera gövdesi (görsel + çarpışma) -->
+  <link name="depth_cam_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.025 0.06 0.03"/>
+      </geometry>
+      <material name="darkgray_cam">
+        <color rgba="0.2 0.2 0.2 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.025 0.06 0.03"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.05"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+  </link>
+
+  <!-- Kamera base_link'e sabit bağlı -->
+  <joint name="depth_cam_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="depth_cam_link"/>
+    <origin xyz="0.11 0 0.10" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Optik frame (ROS REP-103: z ileri, x sağ, y aşağı) -->
+  <!-- Gazebo camera plugin bu frame'i kullanacak -->
+  <link name="depth_cam_optical_link"/>
+
+  <joint name="depth_cam_optical_joint" type="fixed">
+    <parent link="depth_cam_link"/>
+    <child link="depth_cam_optical_link"/>
+    <!-- x -> z, y -> -x, z -> -y dönüşümü için RPY -->
+    <origin xyz="0 0 0" rpy="-1.5707963 0 -1.5707963"/>
+  </joint>
+
+</robot>

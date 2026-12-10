@@ -1,0 +1,11 @@
+<library path="landerpi_fgm_planner">
+  <class name="landerpi_fgm_planner::PathAwareFGMController"
+         type="landerpi_fgm_planner::PathAwareFGMController"
+         base_class_type="nav2_core::Controller">
+    <description>
+      Path-Aware Follow-the-Gap Method controller plugin for Nav2.
+      Implements gap-based local obstacle avoidance with path-alignment scoring,
+      designed for mecanum-wheel platforms.
+    </description>
+  </class>
+</library>

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>landerpi_bt_nodes</name>
+  <version>0.1.0</version>
+  <description>
+    Custom Behavior Tree nodes for LanderPi thesis.
+    Provides IsGoalYawAligned condition node used to terminate Spin action
+    when robot has rotated into yaw tolerance — workaround for DWB 180-degree
+    gimbal lock combined with mecanum strafing coupling.
+  </description>
+  <maintainer email="thesis@landerpi.local">LanderPi Thesis</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>behaviortree_cpp_v3</depend>
+  <depend>nav2_behavior_tree</depend>
+  <depend>geometry_msgs</depend>
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>pluginlib</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

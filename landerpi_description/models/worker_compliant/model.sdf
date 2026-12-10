@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="worker_compliant">
+    <static>true</static>
+    <link name="link">
+      <pose>0 0 0.4 0 0 0</pose>
+      <!-- Pose z=0.6: billboard merkez yüksekliği, alt kenar zeminde (y bağımsız) -->
+
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>0.02 1.2 0.8</size>
+            <!-- x=0.02 derinlik, y=0.8 genişlik, z=1.2 yükseklik -->
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.02 1.2 0.8</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://worker_compliant/materials/scripts</uri>
+            <uri>model://worker_compliant/materials/textures</uri>
+            <name>WorkerCompliant/Image</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

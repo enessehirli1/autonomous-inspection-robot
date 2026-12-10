@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>landerpi_goal_checkers</name>
+  <version>0.1.0</version>
+  <description>
+    Custom Nav2 goal checker plugins for the LanderPi simulation thesis.
+    Provides StagedGoalChecker — a two-phase XY-then-YAW goal checker
+    designed to avoid 180-degree gimbal-lock oscillation on omnidirectional
+    (mecanum) patrol robots.
+  </description>
+
+  <maintainer email="thesis@landerpi.local">LanderPi Thesis</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav2_core</depend>
+  <depend>nav2_costmap_2d</depend>
+  <depend>nav2_util</depend>
+  <depend>pluginlib</depend>
+  <depend>tf2</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>rcl_interfaces</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+    <nav2_core plugin="${prefix}/plugins.xml" />
+  </export>
+</package>

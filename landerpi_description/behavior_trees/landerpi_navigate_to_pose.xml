@@ -1,0 +1,57 @@
+<!--
+  LanderPi Custom Behavior Tree — navigate_to_pose with explicit yaw correction.
+
+  Differences from default Nav2 BT (navigate_to_pose_w_replanning_and_recovery.xml):
+    1. After FollowPath completes (xy reached via StagedGoalChecker), an explicit
+       Spin action is invoked via ReactiveFallback to align robot yaw with goal yaw.
+    2. IsGoalYawAligned condition (custom BT node from landerpi_bt_nodes) terminates
+       the Spin as soon as alignment is achieved within tolerance.
+    3. Spin uses a dedicated rotation controller (nav2_behaviors), bypassing DWB's
+       180-degree gimbal lock + mecanum strafing coupling.
+
+  Pipeline order:
+    - ComputePathToPose @ 1Hz
+    - FollowPath -> until xy_goal_tolerance reached (yaw ignored by StagedGoalChecker
+      with effectively-disabled yaw tolerance)
+    - YawCorrection: Spin until IsGoalYawAligned succeeds
+
+  Recovery branch is unchanged from Nav2 default.
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="6" name="NavigateRecovery">
+      <Sequence name="NavigateWithReplanning">
+        <RateController hz="1.0">
+          <RecoveryNode number_of_retries="1" name="ComputePathToPose">
+            <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+            <ClearEntireCostmap name="ClearGlobalCostmap-Context" service_name="global_costmap/clear_entirely_global_costmap"/>
+          </RecoveryNode>
+        </RateController>
+        <RecoveryNode number_of_retries="1" name="FollowPath">
+          <FollowPath path="{path}" controller_id="FollowPath"/>
+          <ClearEntireCostmap name="ClearLocalCostmap-Context" service_name="local_costmap/clear_entirely_local_costmap"/>
+        </RecoveryNode>
+        <RetryUntilSuccessful num_attempts="20" name="YawCorrectionLoop">
+          <ReactiveFallback name="YawCheckOrSpin">
+            <IsGoalYawAligned goal="{goal}" tolerance="0.15"/>
+            <ForceFailure>
+              <Spin spin_dist="0.5" time_allowance="3.0" is_recovery="false"/>
+            </ForceFailure>
+          </ReactiveFallback>
+        </RetryUntilSuccessful>
+      </Sequence>
+      <ReactiveFallback name="RecoveryFallback">
+        <GoalUpdated/>
+        <RoundRobin name="RecoveryActions">
+          <Sequence name="ClearingActions">
+            <ClearEntireCostmap name="ClearLocalCostmap-Subtree" service_name="local_costmap/clear_entirely_local_costmap"/>
+            <ClearEntireCostmap name="ClearGlobalCostmap-Subtree" service_name="global_costmap/clear_entirely_global_costmap"/>
+          </Sequence>
+          <Spin spin_dist="1.57"/>
+          <Wait wait_duration="5"/>
+          <BackUp backup_dist="0.30" backup_speed="0.05"/>
+        </RoundRobin>
+      </ReactiveFallback>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

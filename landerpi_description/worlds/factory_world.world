@@ -1,0 +1,212 @@
+<?xml version="1.0" ?>
+<!--
+  Factory Gazebo world — 8m × 8m mini-factory for Phase 2C patrol scenario.
+  All definitions INLINE (model database sunset workaround).
+  Layout: 4 perimeter walls + 5 AWS warehouse obstacles (2 shelves + clutter + desk + trash).
+  Purpose: PA-FGM patrol validation with 4-waypoint loop.
+-->
+<sdf version="1.6">
+  <world name="default">
+    <!-- Physics -->
+    <physics type="ode">
+      <real_time_update_rate>1000</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Sun (directional light) -->
+    <light name='sun' type='directional'>
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- Ground plane — inline definition -->
+    <model name='ground_plane'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+            </friction>
+            <contact><ode/></contact>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='visual'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+
+    <!-- ================================================================ -->
+    <!-- PERIMETER WALLS — 8m × 8m enclosed area, 1m tall, 0.1m thick      -->
+    <!-- Robot spawns at origin (0,0), walls at ±4m                        -->
+    <!-- ================================================================ -->
+
+    <!-- Wall North (y = +4) -->
+    <model name='wall_north'>
+      <static>1</static>
+      <pose>0 4 0.5 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>8 0.1 1</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>8 0.1 1</size></box></geometry>
+          <material>
+            <ambient>0.5 0.5 0.6 1</ambient>
+            <diffuse>0.5 0.5 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Wall South (y = -4) -->
+    <model name='wall_south'>
+      <static>1</static>
+      <pose>0 -4 0.5 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>8 0.1 1</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>8 0.1 1</size></box></geometry>
+          <material>
+            <ambient>0.5 0.5 0.6 1</ambient>
+            <diffuse>0.5 0.5 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Wall East (x = +4) -->
+    <model name='wall_east'>
+      <static>1</static>
+      <pose>4 0 0.5 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>0.1 8 1</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>0.1 8 1</size></box></geometry>
+          <material>
+            <ambient>0.5 0.5 0.6 1</ambient>
+            <diffuse>0.5 0.5 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Wall West (x = -4) -->
+    <model name='wall_west'>
+      <static>1</static>
+      <pose>-4 0 0.5 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>0.1 8 1</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>0.1 8 1</size></box></geometry>
+          <material>
+            <ambient>0.5 0.5 0.6 1</ambient>
+            <diffuse>0.5 0.5 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ================================================================ -->
+    <!-- AWS WAREHOUSE OBSTACLES — Phase 2C mini-factory layout            -->
+    <!-- 5 engel: 2 raf, 1 kutu kümesi, 1 masa, 1 çöp kovası               -->
+    <!-- Models scaled to 0.5 (raf 1×4m, clutter 2×2m, desk 1.5×1m)        -->
+    <!-- ================================================================ -->
+
+    <!-- SE1: Sol duvar boyunca dik raf (1m wide × 4m long, Y-axis) -->
+    <include>
+      <name>shelf_e_1</name>
+      <uri>model://aws_robomaker_warehouse_ShelfE_01</uri>
+      <pose>-3.2 1 0 0 0 1.5708</pose>
+      <static>true</static>
+    </include>
+
+    <!-- SE2: Alt duvar boyunca yatay raf (4m long × 1m wide, X-axis, 90° rot) -->
+    <include>
+      <name>shelf_e_2</name>
+      <uri>model://aws_robomaker_warehouse_ShelfE_01</uri>
+      <pose>0 -3.5 0 0 0 0</pose>
+      <static>true</static>
+    </include>
+
+    <!-- CLA: Sağ üst kutu kümesi (2m × 2m) -->
+    <include>
+      <name>clutter_a</name>
+      <uri>model://aws_robomaker_warehouse_ClutteringA_01</uri>
+      <pose>2.5 2 0 0 0 0</pose>
+      <static>true</static>
+    </include>
+
+    <!-- DESK: Merkez-sol masa (KKD inspection waypoint için, 1.5m × 1m) -->
+    <include>
+      <name>desk_inspection</name>
+      <uri>model://aws_robomaker_warehouse_DeskC_01</uri>
+      <pose>-3 -1.5 0 0 0 0</pose>
+      <static>true</static>
+    </include>
+
+    <!-- TR: Sağ alt çöp kovası (çevresel detay, 0.8m × 1.2m) -->
+    <include>
+      <name>trash_can</name>
+      <uri>model://aws_robomaker_warehouse_TrashCanC_01</uri>
+      <pose>2 -1 0 0 0 0</pose>
+      <static>true</static>
+    </include>
+
+
+    <!-- Scene -->
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>1</shadows>
+    </scene>
+
+    <!-- GUI camera — kuş bakışı, robotu ve duvarları kapsar -->
+    <gui>
+      <camera name="user_camera">
+        <pose>0 -8 8 0 0.7 1.5708</pose>
+      </camera>
+    </gui>
+  </world>
+</sdf>
