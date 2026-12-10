@@ -1,4 +1,4 @@
-# LanderPi Inspection Robot: Autonomous Patrol & PPE Compliance Detection
+# Inspection Robot: Autonomous Patrol & PPE Compliance Detection
 
 ![ROS 2](https://img.shields.io/badge/ROS%202-Humble-blue)
 ![Nav2](https://img.shields.io/badge/Nav2-custom%20controller-green)
